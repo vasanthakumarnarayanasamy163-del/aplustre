@@ -1,0 +1,95 @@
+{
+  "set": "E",
+  "description": "Subtle, realistic issues: small receipt gap, a missing noon report, and an ROB that does not roll forward.",
+  "tolerance_pct": 2.0,
+  "bdn_expected": [
+    {
+      "bdn_no": "CLB-BDN-2026-03-0142",
+      "fuel_grade": "VLSFO",
+      "quantity_mt": 1000.0,
+      "density_kg_m3": 985.0,
+      "delivery_date": "2026-03-03",
+      "sulphur_pct": 0.48,
+      "water_pct_vv": 0.04,
+      "seal_marpol": "MS-448201",
+      "port": "Colombo Outer Anchorage (LKCMB)",
+      "mfm_id": "MFM-SAMPLE-07",
+      "page": 1
+    },
+    {
+      "bdn_no": "CLB-BDN-2026-03-0143",
+      "fuel_grade": "MGO",
+      "quantity_mt": 110.0,
+      "density_kg_m3": 845.0,
+      "delivery_date": "2026-03-03",
+      "sulphur_pct": 0.09,
+      "water_pct_vv": 0.01,
+      "seal_marpol": "MS-448203",
+      "port": "Colombo Outer Anchorage (LKCMB)",
+      "mfm_id": "MFM-SAMPLE-07",
+      "page": 2
+    }
+  ],
+  "log_receipts_expected": [
+    {
+      "fuel_grade": "VLSFO",
+      "date": "2026-03-04",
+      "quantity_mt": 976.0
+    },
+    {
+      "fuel_grade": "MGO",
+      "date": "2026-03-04",
+      "quantity_mt": 110.0
+    }
+  ],
+  "expected_anomalies": [
+    {
+      "type": "quantity_mismatch",
+      "severity": "warning",
+      "fuel_grade": "VLSFO",
+      "delta_mt": -24.0,
+      "delta_pct": -2.4
+    },
+    {
+      "type": "date_gap",
+      "severity": "warning",
+      "date": "2026-03-12",
+      "inferred_missing_vlsfo_mt_from_rob": 28.2
+    },
+    {
+      "type": "rob_inconsistency",
+      "severity": "warning",
+      "date": "2026-03-19",
+      "fuel_grade": "VLSFO",
+      "stated_rob_above_computed_mt": 4.5
+    }
+  ],
+  "expected_calculation": {
+    "consumption_mt": {
+      "VLSFO": {
+        "extra_eu_voyage": 594.9,
+        "at_berth_eu": 0.0,
+        "outside_scope_chennai_berth": 0.0
+      },
+      "MGO": {
+        "extra_eu_voyage": 38.0,
+        "at_berth_eu": 18.2,
+        "outside_scope_chennai_berth": 3.5
+      }
+    },
+    "assumptions": {
+      "emission_factors_tco2_per_t": {
+        "VLSFO": 3.151,
+        "MGO": 3.206
+      },
+      "ets_scope": "50% on non-EU to EU voyage, 100% at EU berth, 0% at Chennai",
+      "phase_in_pct": 100,
+      "eua_price_eur": 70.0,
+      "note": "Sample factors for testing only. Verify against the regulation before real use."
+    },
+    "total_tco2_all_legs": 2065.93,
+    "in_scope_tco2": 1056.53,
+    "ets_cost_eur": 73956.97,
+    "note": "Excludes the missing 2026-03-12 noon report; VLSFO consumption inferred from ROB is about 28.2 MT."
+  }
+}

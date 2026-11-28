@@ -1,0 +1,22 @@
+.env
+.env.*
+*.env
+*.pem
+*.key
+.venv/
+**/__pycache__/
+**/node_modules/
+frontend/dist/
+.git/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+everything-claude-code/
+.agents/
+.claude/
+recharts/
+ui/
+sample data/
+samples/
+master prompt/
+New folder/

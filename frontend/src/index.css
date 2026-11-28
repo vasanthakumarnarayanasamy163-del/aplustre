@@ -1,0 +1,641 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Sora', 'Geist Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif-editorial: 'Instrument Serif', Georgia, serif;
+    --font-sans: 'Geist Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+
+    /* Voyage Ledger Design Tokens (Light — Swiss Archival Stone & Slate) */
+    --vl-bg: #F3F2EE;
+    --vl-surface: #FFFFFF;
+    --vl-surface-muted: #F8F7F4;
+    --vl-ink: #0E1729;
+    --vl-ink-secondary: #4E5969;
+    --vl-accent: #1558B0;
+    --vl-accent-soft: #EEF4FC;
+    --vl-signal: #E8531D;
+    --vl-success: #0E9F6E;
+    --vl-success-bg: #ECFDF5;
+    --vl-warning: #B45309;
+    --vl-warning-bg: #FFFBEB;
+    --vl-danger: #B91C1C;
+    --vl-danger-bg: #FEF2F2;
+    --vl-border: #DCDCE0;
+    --vl-shadow: 0 1px 2px rgba(14, 23, 41, 0.04);
+    --vl-radius: 12px;
+
+    /* Admiralty Chart Paper Background Tokens (Light) */
+    --bg-canvas: #F4F5F7;
+    --bg-ink: 11 31 68;
+    --grid-size: 48px;
+    --grid-minor: 0.035;
+    --grid-major: 0.06;
+    --grain-opacity: 0.025;
+    --motif-opacity: 0.035;
+    --graticule-mask: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 100%);
+
+    /* Night Chart Band Tokens */
+    --band-bg: #0B1F44;
+    --band-bg-deep: #0A1A3A;
+    --band-contour: 91 155 213;
+    --band-route: #7FD1C7;
+    --band-text: #FFFFFF;
+    --band-text-muted: #C9D6EA;
+    --canvas: #F4F5F7;
+    --band-height: clamp(240px, 28vw, 340px);
+    /* Living Chart Tokens */
+    --lc-night-bg: #06122B;
+    --lc-paper-bg: #F3F1EA;
+    --lc-accent-night: #FF6B2C;
+    --lc-accent-paper: #E8531D;
+    --lc-clean: #2EC4A6;
+    --lc-warning: #F5B83D;
+    --lc-alert: #FF4D4F;
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+
+    /* Voyage Ledger Design Tokens (Deliberate Dark Mode) */
+    --vl-bg: #081222;
+    --vl-surface: #0F1D32;
+    --vl-surface-muted: #15253E;
+    --vl-ink: #F2F4F7;
+    --vl-ink-secondary: #98A2B3;
+    --vl-accent: #4D8CE8;
+    --vl-accent-soft: #132A4A;
+    --vl-success: #10B981;
+    --vl-success-bg: #0B2D23;
+    --vl-warning: #F59E0B;
+    --vl-warning-bg: #2D200B;
+    --vl-danger: #F87171;
+    --vl-danger-bg: #2D1215;
+    --vl-border: #24354F;
+    --vl-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+    /* Admiralty Chart Paper Background Tokens (Dark) */
+    --bg-canvas: #0E1626;
+    --bg-ink: 255 255 255;
+    --grid-minor: 0.03;
+    --grid-major: 0.05;
+    --grain-opacity: 0.015;
+    --motif-opacity: 0.035;
+
+    /* Night Chart Band Tokens (Dark) */
+    --band-bg: #071329;
+    --band-bg-deep: #061022;
+    --canvas: #0E1626;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    background: transparent;
+    color: var(--vl-ink);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    }
+  h1, h2, h3, h4, [data-slot="card-title"] {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    }
+  html {
+    @apply font-sans;
+    background-color: var(--bg-canvas);
+    }
+}
+
+@keyframes aplustre-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aplustre-page-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.995);
+  }
+}
+
+@keyframes aplustre-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aplustre-drawer-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes aplustre-panel-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: aplustre-page-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-exit {
+  animation: aplustre-page-exit 260ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-drawer-in {
+  animation: aplustre-drawer-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-out {
+  animation: aplustre-drawer-out 260ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-panel-down {
+  animation: aplustre-panel-down 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aplustre-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-line-in {
+  animation: aplustre-line-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aplustre-aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-aurora {
+  animation: aplustre-aurora-drift 14s ease-in-out infinite;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(20, 89, 179, 0.08),
+    transparent 60%
+  );
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+.bg-maritime-mesh {
+  background-color: #dce9f9;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 8% 12%, rgba(20, 89, 179, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 52% at 92% 10%, rgba(14, 165, 233, 0.30) 0%, transparent 60%),
+    radial-gradient(ellipse 64% 54% at 82% 90%, rgba(15, 139, 109, 0.26) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 48% at 18% 88%, rgba(30, 58, 95, 0.18) 0%, transparent 60%),
+    linear-gradient(to right, rgba(15, 41, 66, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 41, 66, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(15, 41, 66, 0.15) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px, 24px 24px;
+}
+
+/* Reusable Admiralty Chart Paper Background System */
+.chart-paper {
+  position: relative;
+  isolation: isolate;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0%, transparent 42%);
+}
+
+:root[data-theme="dark"] .chart-paper,
+.dark .chart-paper {
+  background-image: none;
+}
+
+:root[data-theme="dark"] .chart-paper::after,
+.dark .chart-paper::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='280' viewBox='0 0 360 280' fill='none'%3E%3Cg stroke='%23FFFFFF' stroke-width='1' opacity='0.035'%3E%3Cpath d='M120 -10 C135 55 190 95 265 110 C320 120 350 155 370 195'/%3E%3Cpath d='M155 -10 C172 45 218 78 282 90 C325 98 352 128 370 162'/%3E%3Cpath d='M192 -10 C208 35 246 62 298 72 C332 78 354 102 370 130'/%3E%3Cpath d='M232 -10 C246 25 276 46 318 54 C344 59 358 78 370 98'/%3E%3Cpath d='M275 -10 C286 16 308 32 338 38 C355 42 363 54 370 68'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+}
+
+.chart-paper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgb(var(--bg-ink) / var(--grid-major)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--bg-ink) / var(--grid-major)) 1px, transparent 1px),
+    linear-gradient(to right, rgb(var(--bg-ink) / var(--grid-minor)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--bg-ink) / var(--grid-minor)) 1px, transparent 1px);
+  background-size:
+    calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+    calc(var(--grid-size) * 5) calc(var(--grid-size) * 5),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size);
+  -webkit-mask-image: var(--graticule-mask);
+  mask-image: var(--graticule-mask);
+}
+
+.chart-paper::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='280' viewBox='0 0 360 280' fill='none'%3E%3Cg stroke='%230B1F44' stroke-width='1' opacity='0.035'%3E%3Cpath d='M120 -10 C135 55 190 95 265 110 C320 120 350 155 370 195'/%3E%3Cpath d='M155 -10 C172 45 218 78 282 90 C325 98 352 128 370 162'/%3E%3Cpath d='M192 -10 C208 35 246 62 298 72 C332 78 354 102 370 130'/%3E%3Cpath d='M232 -10 C246 25 276 46 318 54 C344 59 358 78 370 98'/%3E%3Cpath d='M275 -10 C286 16 308 32 338 38 C355 42 363 54 370 68'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+  background-position: top right, 0 0;
+  background-size: 360px 280px, 160px 160px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --grid-size: 32px;
+  }
+  .chart-paper::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 160px 160px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --grid-minor: 0.02;
+    --grid-major: 0.02;
+  }
+  .chart-paper::after {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .chart-paper {
+    background-image: none;
+  }
+  .chart-paper::before,
+  .chart-paper::after {
+    display: none;
+  }
+}
+
+.vl-cross-highlight {
+  outline: 2px solid var(--vl-accent);
+  outline-offset: 2px;
+  transition: outline-color 150ms ease;
+}
+
+@media print {
+  html {
+    background: #ffffff;
+  }
+  .chart-paper {
+    background-image: none;
+  }
+  .chart-paper::before,
+  .chart-paper::after {
+    display: none;
+  }
+}
+
+.bg-workspace-ambient {
+  background-color: var(--canvas);
+}
+
+/* Night Chart Band System */
+.night-chart {
+  position: relative;
+  min-height: var(--band-height);
+  background: linear-gradient(180deg, var(--band-bg) 0%, var(--band-bg-deep) 100%);
+  color: var(--band-text);
+  overflow: hidden;
+}
+
+.night-chart--dark,
+.dark .night-chart {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.night-chart > svg.chart-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.night-chart-content {
+  margin-top: calc(var(--overlap) * -1);
+  position: relative;
+  z-index: 10;
+}
+
+/* One-time route draw + contour + port marker entrance */
+@keyframes nc-route-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.night-chart--animate .nc-route-draw {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: nc-route-draw 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.night-chart--animate .nc-contours-in {
+  animation: nc-fade-in 400ms ease-out both;
+}
+
+.night-chart--animate .nc-port-fade {
+  opacity: 0;
+  animation: nc-fade-in 150ms ease-out forwards;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --band-height: 180px;
+    --overlap: 40px;
+  }
+  .nc-compass-rose,
+  .nc-port-desktop-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .night-chart--animate .nc-route-draw,
+  .night-chart--animate .nc-contours-in,
+  .night-chart--animate .nc-port-fade {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+.vl-cross-highlight {
+  outline: 2px solid var(--vl-accent);
+  outline-offset: 2px;
+  transition: outline-color 150ms ease;
+}
+
+@media print {
+  .night-chart {
+    background: #0B1F44;
+  }
+  .night-chart > svg.chart-art {
+    display: none;
+  }
+  .night-chart-content {
+    margin-top: 0;
+  }
+}
+
+@keyframes vl-ribbon-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.vl-ribbon-animate {
+  transform-origin: left center;
+  animation: vl-ribbon-grow 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aw-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aw-reveal-1 {
+  animation: aw-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aw-reveal-2 {
+  animation: aw-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.aw-reveal-3 {
+  animation: aw-fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.aw-editorial-grid {
+  background-color: #F3F2EE;
+  background-image:
+    linear-gradient(to right, rgba(14, 23, 41, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 23, 41, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.aw-surface-card {
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  border-radius: 12px;
+  box-shadow: var(--vl-shadow);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aw-surface-card:hover {
+  border-color: #C4C7D0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-page-exit,
+  .animate-drawer-in,
+  .animate-drawer-out,
+  .animate-panel-down,
+  .animate-line-in,
+  .animate-aurora,
+  .vl-ribbon-animate,
+  .aw-reveal-1,
+  .aw-reveal-2,
+  .aw-reveal-3 {
+    animation: none !important;
+  }
+}

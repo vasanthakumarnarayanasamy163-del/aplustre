@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+.npm
+frontend/dist/
+
+# Environment and keys
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+
+# IDE and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Agent/tooling internals
+.agents/
+.claude/
+everything-claude-code/
+master prompt/
+New folder/
+
+# Gcloud SDK (if accidentally present)
+google-cloud-sdk/
+
+# Firebase emulator caches
+.firebase/

@@ -1,0 +1,61 @@
+Date,Pos/Port,Fuel,Remarks,Qty MT,ROB MT
+01/03/2026,Chennai (INMAA),vlsfo,Noon,0.0,560.0
+01/03/2026,Chennai (INMAA),Gas Oil (MGO),Noon,3.5,66.5
+02/03/2026,Bay of Bengal,LSFO 0.5%,Noon,20.7,539.3
+02/03/2026,Bay of Bengal,MGO,Noon,0.0,66.5
+03/03/2026,Off Sri Lanka,VLSFO,Noon,27.3,512.0
+03/03/2026,Off Sri Lanka,Gas Oil (MGO),Noon,0.0,66.5
+04/03/2026,Arabian Sea,vlsfo,Noon,13.3,1497.2
+04/03/2026,Colombo,vlsfo,Bunkers rcvd,998.5,
+04/03/2026,Arabian Sea,MGO,Noon,0.0,176.5
+04/03/2026,Colombo,MGO,Bunkers rcvd,110.0,
+05/03/2026,Arabian Sea,LSFO 0.5%,Noon,28.1,1469.1
+05/03/2026,Arabian Sea,Gas Oil (MGO),Noon,0.0,176.5
+06/03/2026,Arabian Sea,VLSFO,Noon,27.4,1441.7
+06/03/2026,Arabian Sea,MGO,Noon,0.0,176.5
+07/03/2026,Arabian Sea,vlsfo,Noon,27.2,1414.5
+07/03/2026,Arabian Sea,Gas Oil (MGO),Noon,0.0,176.5
+08/03/2026,Arabian Sea,LSFO 0.5%,Noon,26.9,1387.6
+08/03/2026,Arabian Sea,MGO,Noon,0.0,176.5
+09/03/2026,Arabian Sea,VLSFO,Noon,"27,9",1359.7
+09/03/2026,Arabian Sea,Gas Oil (MGO),Noon,0.0,176.5
+10/03/2026,Arabian Sea,vlsfo,Noon,27.2,1332.5
+10/03/2026,Arabian Sea,MGO,Noon,0.0,176.5
+11/03/2026,Gulf of Aden / Red Sea,LSFO 0.5%,Noon,28.0,1304.5
+11/03/2026,Gulf of Aden / Red Sea,Gas Oil (MGO),Noon,0.0,176.5
+12/03/2026,Gulf of Aden / Red Sea,VLSFO,Noon,28.2,1276.3
+12/03/2026,Gulf of Aden / Red Sea,MGO,Noon,0.0,176.5
+13/03/2026,Red Sea,vlsfo,Noon,27.3,1249.0
+13/03/2026,Red Sea,Gas Oil (MGO),Noon,0.0,176.5
+14/03/2026,Red Sea,LSFO 0.5%,Noon,,1220.7
+14/03/2026,Red Sea,MGO,Noon,0.0,176.5
+2026-03-15,Suez Canal,VLSFO,Noon,20.6,1200.1
+2026-03-15,Suez Canal,Gas Oil (MGO),Noon,0.0,176.5
+2026-03-16,Mediterranean (east),vlsfo,Noon,27.2,1172.9
+2026-03-16,Mediterranean (east),MGO,Noon,0.0,176.5
+2026-03-17,Mediterranean (central),LSFO 0.5%,Noon,27.9,1145.0
+2026-03-17,Mediterranean (central),Gas Oil (MGO),Noon,0.0,176.5
+2026-03-18,Mediterranean (central),VLSFO,Noon,28.0,1117.0
+2026-03-18,Mediterranean (central),MGO,Noon,0.0,176.5
+2026-03-19,Mediterranean (central),vlsfo,Noon,28.3,1088.7
+2026-03-19,Mediterranean (central),Gas Oil (MGO),Noon,0.0,176.5
+2026-03-20,Mediterranean (west),LSFO 0.5%,Noon,27.8,1060.9
+2026-03-20,Mediterranean (west),MGO,Noon,0.0,176.5
+2026-03-21,Mediterranean (west),VLSFO,Noon,27.9,1033.0
+2026-03-21,Mediterranean (west),Gas Oil (MGO),Noon,0.0,176.5
+2026-03-22,Gulf of Cadiz,vlsfo,Noon,27.9,1005.1
+2026-03-22,Gulf of Cadiz,MGO,Noon,0.0,176.5
+2026-03-23,Atlantic (off Portugal),LSFO 0.5%,Noon,26.9,978.2
+2026-03-23,Atlantic (off Portugal),Gas Oil (MGO),Noon,0.0,176.5
+2026-03-24,Bay of Biscay,VLSFO,Noon,27.2,951.0
+2026-03-24,Bay of Biscay,MGO,Noon,0.0,176.5
+2026-03-25,English Channel (west),vlsfo,Noon,15.6,935.4
+2026-03-25,English Channel (west),Gas Oil (MGO),Noon,12.0,164.5
+2026-03-26,North Sea,LSFO 0.5%,Noon,0.0,935.4
+2026-03-26,North Sea,MGO,Noon,26.0,138.5
+2026-03-27,Rotterdam (NLRTM) - Maasvlakte,VLSFO,Noon,0.0,935.4
+2026-03-27,Rotterdam (NLRTM) - Maasvlakte,Gas Oil (MGO),Noon,10.0,128.5
+2026-03-28,Rotterdam (NLRTM) - Maasvlakte,vlsfo,Noon,0.0,935.4
+2026-03-28,Rotterdam (NLRTM) - Maasvlakte,MGO,Noon,3.9,124.6
+2026-03-29,Rotterdam (NLRTM) - Maasvlakte,LSFO 0.5%,Noon,0.0,935.4
+2026-03-29,Rotterdam (NLRTM) - Maasvlakte,Gas Oil (MGO),Noon,4.3,120.3

@@ -1,0 +1,65 @@
+{
+  "set": "C",
+  "description": "Messy inputs. Scanned BDN in KG; log with different headers, mixed date formats, comma decimal, a blank cell, no leg/status columns, inconsistent fuel names.",
+  "tolerance_pct": 2.0,
+  "bdn_expected": [
+    {
+      "bdn_no": "CLB-BDN-2026-03-0177",
+      "fuel_grade": "VLSFO",
+      "quantity_as_printed": "998,450 KG",
+      "quantity_mt_after_normalisation": 998.45,
+      "density_kg_m3": 985.2,
+      "delivery_date": "2026-03-03",
+      "port": "Colombo",
+      "sulphur_pct": 0.47,
+      "water_pct_vv": 0.05
+    }
+  ],
+  "log_receipts_expected": [
+    {
+      "fuel_grade": "VLSFO",
+      "date": "2026-03-04",
+      "quantity_mt": 998.5
+    },
+    {
+      "fuel_grade": "MGO",
+      "date": "2026-03-04",
+      "quantity_mt": 110.0
+    }
+  ],
+  "expected_anomalies": [
+    {
+      "type": "unit_suspect",
+      "severity": "info",
+      "note": "BDN printed in kg; normalise to 998.45 MT in code"
+    },
+    {
+      "type": "missing_field",
+      "severity": "warning",
+      "note": "No leg/status column; ask the user or infer from position"
+    },
+    {
+      "type": "missing_field",
+      "severity": "warning",
+      "note": "VLSFO consumption blank on 14/03/2026"
+    },
+    {
+      "type": "low_confidence",
+      "severity": "info",
+      "note": "Scanned, skewed, noisy image"
+    }
+  ],
+  "expected_calculation": null,
+  "must_NOT_flag": "quantity_mismatch (after kg to MT, log 998.5 vs BDN 998.45 = +0.005%)",
+  "messy_details": {
+    "comma_decimal": "2026-03-09 VLSFO 'xx,x'",
+    "blank_cell": "2026-03-14 VLSFO Qty MT",
+    "fuel_name_variants": [
+      "VLSFO",
+      "vlsfo",
+      "LSFO 0.5%",
+      "MGO",
+      "Gas Oil (MGO)"
+    ]
+  }
+}
